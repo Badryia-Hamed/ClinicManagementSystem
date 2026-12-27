@@ -6,18 +6,18 @@ using ClinicManagementSystem.Services.Interfaces;
 
 namespace ClinicManagementSystem.Services.Classes
 {
-    public class DoctorService(IGenaricRepository<Doctor,int> doctorRepository, IMapper mapper) : IDoctorService
+    public class DoctorService(IDoctorRepository doctorRepository, IMapper mapper) : IDoctorService
     {
         public async Task<IEnumerable<DoctorDto>> GetAllAsync(CancellationToken ct = default)
         {
-            var doctors = await doctorRepository.GetAllAsync(ct);
+            var doctors = await doctorRepository.GetAllWithClinicAsync(ct);
             var doctorDto = mapper.Map<IEnumerable<DoctorDto>>(doctors);
             return doctorDto;
         }
 
         public async Task<DoctorDto> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            var doctor = await doctorRepository.GetByIdAsync(id, ct);
+            var doctor = await doctorRepository.GetByIdWithClinicAsync(id, ct);
             return mapper.Map<DoctorDto>(doctor);
 
         }
@@ -25,7 +25,9 @@ namespace ClinicManagementSystem.Services.Classes
         {
             // Check Name Uniqness
             var doctor = mapper.Map<Doctor>(dto);
-             await doctorRepository.AddAsync(doctor, ct);
+            var created = await doctorRepository.AddAsync(doctor, ct);
+            if (created > 0)
+                doctor = await doctorRepository.GetByIdWithClinicAsync(doctor.Id, ct) ?? doctor;
             return mapper.Map<DoctorDto>(doctor);
         }
 

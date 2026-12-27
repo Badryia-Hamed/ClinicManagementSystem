@@ -20,6 +20,7 @@ namespace ClinicManagementSystem
             builder.Services.AddScoped(typeof(IGenaricRepository<,>), typeof(GenaricRepository<,>));
             builder.Services.AddScoped<IClinicService, ClinicService>();
             builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
             
             builder.Services.AddAutoMapper(config =>
             {

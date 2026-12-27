@@ -14,7 +14,7 @@ namespace ClinicManagementSystem.Repositories.Classes
 
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
         {
-            return await dbContext.Set<TEntity>().FindAsync(id,ct);
+            return await dbContext.Set<TEntity>().FirstOrDefaultAsync(Key => Key.Id!.Equals(id) ,ct);
 
         }
         public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
